@@ -1,0 +1,246 @@
+{
+  "default": {
+    "list": {
+      "row": [
+        "tr.searchResultsItem",
+        "[data-testid='listing-card']",
+        ".classified-list-item",
+        ".listing-list-item"
+      ],
+      "title": [
+        ".classifiedTitle",
+        "[data-testid='listing-title']",
+        "a.title",
+        "h3"
+      ],
+      "url": [
+        "a.classifiedTitle",
+        "[data-testid='listing-link']",
+        "a[href*='ilan']",
+        "a[href]"
+      ],
+      "price": [
+        ".searchResultsPriceValue",
+        "[data-testid='listing-price']",
+        ".listing-price",
+        ".price"
+      ],
+      "year": [
+        ".searchResultsAttributeValue:nth-of-type(1)",
+        "[data-testid='listing-year']"
+      ],
+      "km": [
+        ".searchResultsAttributeValue:nth-of-type(2)",
+        "[data-testid='listing-km']"
+      ],
+      "location": [
+        ".searchResultsLocationValue",
+        "[data-testid='listing-location']",
+        ".listing-location"
+      ],
+      "thumbnail": [
+        "img"
+      ],
+      "brand": [
+        "[data-testid='listing-brand']"
+      ],
+      "model": [
+        "[data-testid='listing-model']"
+      ],
+      "next_page": [
+        "a.prevNextBut[title='Sonraki']",
+        "a[rel='next']",
+        "button[aria-label='Sonraki']",
+        ".pagination a.next"
+      ]
+    },
+    "detail": {
+      "boya_degisen": [
+        ".car-damage-info",
+        "[data-testid='damage-report']",
+        "#painted-replaced-section",
+        ".damage-info-wrapper"
+      ],
+      "painted_items": [
+        ".painted-parts li",
+        "[data-testid='painted-part']",
+        ".car-parts-list .painted"
+      ],
+      "replaced_items": [
+        ".replaced-parts li",
+        "[data-testid='replaced-part']",
+        ".car-parts-list .changed"
+      ],
+      "local_painted_items": [
+        ".local-painted-parts li",
+        "[data-testid='local-painted-part']",
+        ".car-parts-list .local-painted"
+      ],
+      "tramer": [
+        "[data-testid='tramer-info']",
+        ".tramer-summary",
+        ".classified-tramer"
+      ],
+      "yakit": [
+        "[data-testid='fuel-type']",
+        "li:has-text('Yakıt') span",
+        ".fuel-type"
+      ],
+      "vites": [
+        "[data-testid='gear-type']",
+        "li:has-text('Vites') span",
+        ".gear-type"
+      ],
+      "motor": [
+        "[data-testid='engine-power']",
+        "li:has-text('Motor') span",
+        ".engine-info"
+      ],
+      "aciklama": [
+        "#classifiedDescription",
+        "[data-testid='listing-description']",
+        ".classified-description",
+        ".description-content"
+      ],
+      "price": [
+        ".classifiedInfo h3",
+        "[data-testid='detail-price']",
+        ".detail-price"
+      ],
+      "attributes_rows": [
+        ".classifiedInfoList li",
+        "[data-testid='attribute-row']",
+        ".property-item"
+      ],
+      "attribute_key": [
+        "strong",
+        ".property-key",
+        "dt"
+      ],
+      "attribute_value": [
+        "span",
+        ".property-value",
+        "dd"
+      ]
+    },
+    "captcha_indicators": {
+      "titles": [
+        "Just a moment",
+        "Bir dakika lütfen",
+        "Attention Required",
+        "Verify you are human",
+        "Access denied",
+        "Access to this page has been denied",
+        "Olağan dışı kullanım",
+        "Olağan dışı erişim"
+      ],
+      "selectors": [
+        "#challenge-form",
+        "#cf-challenge-running",
+        ".cf-browser-verification",
+        "iframe[src*='challenges.cloudflare.com']",
+        "iframe[src*='hcaptcha']",
+        "iframe[src*='recaptcha']",
+        "#px-captcha",
+        "[data-testid='captcha-challenge']"
+      ],
+      "url_fragments": [
+        "__cf_chl",
+        "cdn-cgi/challenge",
+        "captcha",
+        "olagan-disi-kullanim"
+      ],
+      "body_snippets": [
+        "Checking your browser before accessing",
+        "Enable JavaScript and cookies to continue",
+        "Robot olmadığınızı doğrulayın"
+      ]
+    }
+  },
+  "sahibinden.com": {
+    "list": {
+      "row": "tr.searchResultsItem[data-id]",
+      "title": "a.classifiedTitle",
+      "url": "a.classifiedTitle",
+      "price": "td.searchResultsPriceValue div, td.searchResultsPriceValue span",
+      "year": "td.searchResultsAttributeValue:nth-of-type(4)",
+      "km": "td.searchResultsAttributeValue:nth-of-type(5)",
+      "location": "td.searchResultsLocationValue",
+      "thumbnail": "td.searchResultsLargeThumbnail img, td.searchResultsSmallThumbnail img",
+      "brand": "td.searchResultsTagAttributeValue:nth-of-type(2)",
+      "model": "td.searchResultsTagAttributeValue:nth-of-type(3)",
+      "next_page": "a.prevNextBut[title='Sonraki']"
+    },
+    "detail": {
+      "boya_degisen": [
+        ".damage-info-summary",
+        ".classified-damage-info",
+        "[data-testid='damage-report']"
+      ],
+      "painted_items": [
+        "li.painted-new",
+        ".painted-parts li",
+        ".damage-legend-painted li"
+      ],
+      "replaced_items": [
+        "li.changed-new",
+        ".replaced-parts li",
+        ".damage-legend-changed li"
+      ],
+      "local_painted_items": [
+        "li.local-painted-new",
+        ".local-painted-parts li"
+      ],
+      "tramer": ".tramer-info, li:has-text('Ağır Hasar Kayıtlı') span",
+      "yakit": "li:has-text('Yakıt Tipi') span, li:has-text('Yakıt') span",
+      "vites": "li:has-text('Vites') span",
+      "motor": "li:has-text('Motor Gücü') span, li:has-text('Motor Hacmi') span",
+      "aciklama": "#classifiedDescription",
+      "price": ".classifiedInfo h3",
+      "attributes_rows": [
+        "ul.classifiedInfoList li",
+        ".classifiedInfo ul li",
+        ".classified-info-list li",
+        "[data-testid='attribute-row']"
+      ],
+      "attribute_key": [
+        "strong",
+        "dt",
+        ".property-key"
+      ],
+      "attribute_value": [
+        "span",
+        "dd",
+        ".property-value"
+      ]
+    }
+  },
+  "arabam.com": {
+    "list": {
+      "row": "tr.listing-list-item, .listing-table-body tr",
+      "title": "a.listing-title, td.listing-modelname a",
+      "url": "a.listing-title, td.listing-modelname a",
+      "price": ".listing-price, span[data-testid='price']",
+      "year": "td:nth-of-type(4)",
+      "km": "td:nth-of-type(5)",
+      "location": "td.listing-location, td:nth-of-type(8)",
+      "thumbnail": "img.listing-image, img",
+      "next_page": "a#pagingNext, a[rel='next']"
+    },
+    "detail": {
+      "boya_degisen": ".damage-information, .expertize-summary",
+      "painted_items": ".painted-part-list li",
+      "replaced_items": ".changed-part-list li",
+      "local_painted_items": ".local-painted-part-list li",
+      "tramer": ".tramer-information, [data-testid='tramer']",
+      "yakit": ".property-item:has-text('Yakıt') .property-value",
+      "vites": ".property-item:has-text('Vites') .property-value",
+      "motor": ".property-item:has-text('Motor Gücü') .property-value, .property-item:has-text('Motor Hacmi') .property-value",
+      "aciklama": "#tab-description .description-text, .classified-description",
+      "price": ".product-price, .detail-price",
+      "attributes_rows": ".property-item, .product-properties li",
+      "attribute_key": ".property-key",
+      "attribute_value": ".property-value"
+    }
+  }
+}

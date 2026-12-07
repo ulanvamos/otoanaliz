@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+worker/.venv/
+worker/__pycache__/
+worker/**/__pycache__/
+.pytest_cache/
+worker/.pytest_cache/
+
+# Next.js build output & generated TS artifacts
+web/.next/
+web/out/
+web/next-env.d.ts
+*.tsbuildinfo
+
+# Environment files
+.env
+web/.env
+web/.env.local
+worker/.env
+worker/.env.local
+
+# Local SQLite database
+web/prisma/dev.db
+web/prisma/dev.db-journal
+web/prisma/dev.db-wal
+web/prisma/dev.db-shm
+
+# Camoufox persistent browser profile & stray scratch
+worker/browser_profile/
+worker/turnstile_handler.py
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

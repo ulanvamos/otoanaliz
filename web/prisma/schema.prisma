@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Listing {
+  id              String         @id @default(cuid())
+  externalId      String?        @unique
+  url             String         @unique
+  sourceSite      String         @default("generic")
+  title           String
+  price           Int
+  currency        String         @default("TRY")
+  year            Int?
+  km              Int?
+  location        String?
+  thumbnailUrl    String?
+  brand           String?
+  model           String?
+
+  // Aşama 2: Detay tarama alanları (PENDING | QUEUED | FETCHED | FAILED)
+  detailStatus    String         @default("PENDING")
+  detailFetchedAt DateTime?
+  boyaDegisen     String?
+  paintedCount    Int?
+  replacedCount   Int?
+  tramer          String?
+  tramerAmount    Int?
+  yakit           String?
+  vites           String?
+  motor           String?
+  aciklama        String?
+  rawDetails      String?
+
+  // Aşama 3: Gemini AI Analiz alanları (NONE | PENDING | COMPLETED | FAILED)
+  aiStatus        String         @default("NONE")
+  aiAnalysis      String?
+  aiRiskScore     Int?
+  aiAnalyzedAt    DateTime?
+
+  firstSeenAt     DateTime       @default(now())
+  lastSeenAt      DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  priceHistory    PriceHistory[]
+  jobItems        ScanJobItem[]
+
+  @@index([price])
+  @@index([year])
+  @@index([km])
+  @@index([detailStatus])
+  @@index([aiStatus])
+  @@index([lastSeenAt])
+}
+
+model PriceHistory {
+  id            String   @id @default(cuid())
+  listingId     String
+  listing       Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  price         Int
+  previousPrice Int?
+  priceDelta    Int?
+  recordedAt    DateTime @default(now())
+
+  @@index([listingId, recordedAt])
+}
+
+model ScanJob {
+  id                String        @id @default(cuid())
+  // LIST_SCAN | DETAIL_SCAN
+  type              String
+  // QUEUED | RUNNING | PAUSED_CAPTCHA | COMPLETED | FAILED | CANCELLED
+  status            String        @default("QUEUED")
+  searchUrl         String?
+  maxPages          Int           @default(1)
+  currentPage       Int           @default(0)
+  totalPages        Int           @default(0)
+  processedItems    Int           @default(0)
+  totalItems        Int           @default(0)
+  newListingsCount  Int           @default(0)
+  priceChangesCount Int           @default(0)
+  statusMessage     String?
+  errorMessage      String?
+  workerJobId       String?
+  startedAt         DateTime?
+  completedAt       DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  items             ScanJobItem[]
+
+  @@index([status, createdAt])
+}
+
+model ScanJobItem {
+  id           String   @id @default(cuid())
+  jobId        String
+  job          ScanJob  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  listingId    String
+  listing      Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  // QUEUED | RUNNING | COMPLETED | FAILED
+  status       String   @default("QUEUED")
+  errorMessage String?
+  updatedAt    DateTime @updatedAt
+
+  @@unique([jobId, listingId])
+  @@index([jobId, status])
+}
